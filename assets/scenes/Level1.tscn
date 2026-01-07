@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://b73lg85x0mew8"]
+
+[ext_resource type="PackedScene" uid="uid://cksttvmx32sb0" path="res://assets/scenes/Player.tscn" id="1_kh38b"]
+[ext_resource type="PackedScene" uid="uid://cqgljhu588o07" path="res://assets/scenes/UIManager.tscn" id="2_miecg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nhslu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_kh38b"]
+sky_material = SubResource("ProceduralSkyMaterial_nhslu")
+
+[sub_resource type="Environment" id="Environment_miecg"]
+background_mode = 2
+sky = SubResource("Sky_kh38b")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_miecg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_kh38b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000001, 1, 1.3000001)
+
+[node name="Blockout" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Blockout"]
+transform = Transform3D(12.075585, 0, 0, 0, 1, 0, 0, 0, 12.075585, 0, -0.08588867, 0)
+use_collision = true
+size = Vector3(1, 0.1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Blockout"]
+transform = Transform3D(-5.278406e-07, 1, 0, -12.075585, -4.371139e-08, 0, 0, 0, 12.075585, 6.1, -0.08588867, 0)
+use_collision = true
+size = Vector3(1, 0.1, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Blockout"]
+transform = Transform3D(2.3072646e-14, -4.371139e-08, 12.075585, -12.075585, -4.371139e-08, 0, 5.278406e-07, -1, -5.278406e-07, -1.1453507, -0.08588867, -5.5)
+use_collision = true
+size = Vector3(1, 0.1, 1.4)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Blockout"]
+transform = Transform3D(2.3072646e-14, -4.371139e-08, 12.075585, -12.075585, -4.371139e-08, 0, 5.278406e-07, -1, -5.278406e-07, -1.1453507, -0.08588867, 5.9)
+use_collision = true
+size = Vector3(1, 0.1, 1.4)
+
+[node name="UI Manager" parent="." instance=ExtResource("2_miecg")]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bi5sqxvusd0io"]
+
+[node name="TitleScreen" type="CanvasLayer"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Panel2" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0

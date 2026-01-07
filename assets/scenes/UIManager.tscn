@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqgljhu588o07"]
+
+[ext_resource type="Script" uid="uid://3vh4sliodroo" path="res://assets/scripts/UIManager.cs" id="1_mlbxi"]
+[ext_resource type="PackedScene" uid="uid://bvinpkb2jpfc8" path="res://assets/scenes/PauseMenu.tscn" id="2_mlbxi"]
+[ext_resource type="PackedScene" uid="uid://ty5mmcmltwtj" path="res://assets/scenes/SettingsMenu.tscn" id="3_7y7ue"]
+[ext_resource type="PackedScene" uid="uid://ck8vujugw8bbg" path="res://assets/scenes/QuitMenu.tscn" id="4_ocq6d"]
+
+[node name="UIManager" type="CanvasLayer" node_paths=PackedStringArray("pauseMenu", "settingsMenu", "quitMenu")]
+process_mode = 3
+script = ExtResource("1_mlbxi")
+pauseMenu = NodePath("PauseMenu")
+settingsMenu = NodePath("SettingsMenu")
+quitMenu = NodePath("QuitMenu")
+
+[node name="PauseMenu" parent="." instance=ExtResource("2_mlbxi")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("3_7y7ue")]
+
+[node name="QuitMenu" parent="." instance=ExtResource("4_ocq6d")]

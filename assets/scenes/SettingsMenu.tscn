@@ -1,0 +1,210 @@
+[gd_scene load_steps=7 format=3 uid="uid://ty5mmcmltwtj"]
+
+[ext_resource type="FontFile" uid="uid://b32d2gbb4keem" path="res://assets/fonts/GrapeSoda.ttf" id="1_1xbw0"]
+[ext_resource type="Script" uid="uid://dkfht7vmrkmll" path="res://assets/scripts/SettingsMenu.cs" id="1_676d4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82cbk"]
+bg_color = Color(0.28627452, 0.4627451, 0.54901963, 0.78431374)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xbw0"]
+bg_color = Color(0.15871733, 0.22702762, 0.30668002, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99116415, 0.99116427, 0.99116415, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_asan6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15871733, 0.22702762, 0.30668002, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3wd0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99116415, 0.99116427, 0.99116415, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[node name="SettingsMenu" type="Control" node_paths=PackedStringArray("musicSlider", "sfxSlider")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_676d4")
+musicSlider = NodePath("Music Settings/MusicSlider")
+sfxSlider = NodePath("SFX Settings/SFXSlider")
+
+[node name="Settings Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -287.0
+offset_right = 576.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_82cbk")
+
+[node name="Settings Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -224.0
+offset_right = 118.0
+offset_bottom = -174.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8774267, 0.8743582, 0.8659989, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("1_1xbw0")
+theme_override_font_sizes/font_size = 96
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.0
+offset_top = -263.0
+offset_right = -299.0
+offset_bottom = -211.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8774267, 0.8743582, 0.8659989, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_1xbw0")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_1xbw0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_asan6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y3wd0")
+text = "Back"
+
+[node name="Music Settings" type="Node2D" parent="."]
+
+[node name="Music Label" type="Label" parent="Music Settings"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 526.5
+offset_top = 400.0
+offset_right = 625.5
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_1xbw0")
+theme_override_font_sizes/font_size = 48
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Music Settings"]
+offset_left = 475.0
+offset_top = 450.0
+offset_right = 675.0
+offset_bottom = 500.0
+grow_horizontal = 0
+grow_vertical = 2
+max_value = 50.0
+step = 2.0
+value = 50.0
+
+[node name="SFX Settings" type="Node2D" parent="."]
+
+[node name="SFXSlider" type="HSlider" parent="SFX Settings"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 476.0
+offset_top = 550.0
+offset_right = 676.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+max_value = 50.0
+step = 2.0
+value = 50.0
+
+[node name="SFX Label" type="Label" parent="SFX Settings"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 545.5
+offset_top = 500.0
+offset_right = 606.5
+offset_bottom = 550.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_1xbw0")
+theme_override_font_sizes/font_size = 48
+text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Back Button" to="." method="OnSettingsBackButtonPressed"]
+[connection signal="value_changed" from="Music Settings/MusicSlider" to="." method="OnMusicSliderValueChanged"]
+[connection signal="value_changed" from="SFX Settings/SFXSlider" to="." method="OnSFXSliderValueChanged"]

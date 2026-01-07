@@ -1,0 +1,27 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Import & export
+.import/
+.export/
+
+# C# / Mono (VERY IMPORTANT)
+.mono/
+GodotSharp/Api/
+GodotSharp/Tools/
+GodotSharp/Assemblies/
+*.user
+
+# Build output
+bin/
+obj/
+
+# Editor junk
+.vs/
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db

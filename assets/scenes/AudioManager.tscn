@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxix27f6fcp7j"]
+
+[ext_resource type="Script" uid="uid://cco67oojmn683" path="res://assets/scripts/AudioManager.cs" id="1_atvkh"]
+
+[node name="AudioManager" type="Node" node_paths=PackedStringArray("musicPlayer", "sfxPlayer")]
+process_mode = 3
+script = ExtResource("1_atvkh")
+musicPlayer = NodePath("Music")
+sfxPlayer = NodePath("SFX")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
